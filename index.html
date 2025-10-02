@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meenakshi M Nair — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+  <meta name="description" content="Meenakshi M Nair — Data-Driven Storyteller. Content creator, podcast producer, and digital media strategist." />
+
+  <style>
+    :root{
+      --navy: #041526; /* deep navy */
+      --cerulean: #05a0e3; /* bright cerulean */
+      --cyan: #46c2ff;
+      --light-blue: #e9f5ff; /* subtle background */
+      --muted: #7a8a97;
+      --glass: rgba(255,255,255,0.06);
+      --card-shadow: 0 8px 24px rgba(4,21,38,0.12);
+      --radius: 14px;
+      --max-width: 1100px;
+      color-scheme: light;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--light-blue),#fbfdff 60%);
+      color: #04293a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:36px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--cerulean));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--card-shadow)
+    }
+    .brand h1{font-family:'Merriweather', serif;margin:0;font-size:20px;color:var(--navy)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--navy);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:rgba(5,160,227,0.06);transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:36px;
+    }
+    .hero-left{
+      background:transparent;padding:18px 14px;
+    }
+    .eyebrow{color:var(--muted);font-weight:600}
+    .headline{font-family:'Merriweather',serif;font-size:44px;margin:8px 0 12px;color:var(--navy)}
+    .tagline{color:var(--muted);max-width:60%;}
+
+    .cta-row{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--cerulean),var(--cyan));color:white;box-shadow:0 6px 18px rgba(5,160,227,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(4,21,38,0.06);color:var(--navy)}
+
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.6));padding:18px;border-radius:16px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;align-items:center}
+    .profile-pic{width:220px;height:220px;border-radius:16px;object-fit:cover;border:6px solid rgba(255,255,255,0.35)}
+    .contact-mini{margin-top:12px;text-align:center}
+    .contact-mini p{margin:6px 0;color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section.card{
+      background:var(--glass);
+      border-radius:var(--radius);
+      padding:24px;
+      margin-bottom:22px;
+      box-shadow:var(--card-shadow);
+    }
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+    /* About */
+    .about-top{display:flex;gap:18px;align-items:start}
+    .about-top h2{margin:0;font-family:'Merriweather',serif}
+    .skills{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .skill{display:flex;flex-direction:column;gap:6px}
+    .skill .label{display:flex;justify-content:space-between;font-weight:700}
+    .skill .bar{height:12px;background:rgba(4,21,38,0.06);border-radius:999px;overflow:hidden}
+    .skill .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cerulean),var(--cyan));transform-origin:left;transition:width 900ms cubic-bezier(.2,.9,.35,1)}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{padding:16px;border-radius:12px;background:white}
+    .service h4{margin:0 0 8px}
+    .service p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Portfolio */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{background:linear-gradient(180deg,white, #fbfdff);padding:12px;border-radius:12px;border:1px solid rgba(4,21,38,0.04)}
+    .project img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .project h3{margin:10px 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Experience */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .job{padding:14px;border-radius:10px;background:white}
+    .job h4{margin:0}
+    .job p{margin:6px 0 0;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form .full{grid-column:1/-1}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(4,21,38,0.06);outline:none;font-size:14px}
+    textarea{min-height:140px;resize:vertical}
+    .contact-details{display:flex;flex-direction:column;gap:8px}
+    .muted{color:var(--muted)}
+
+    footer{margin-top:22px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      form{grid-template-columns:1fr}
+      .profile-pic{width:180px;height:180px}
+      .headline{font-size:34px}
+    }
+
+    /* small animations */
+    .fade-in{opacity:0;transform:translateY(6px);transition:all 600ms cubic-bezier(.2,.9,.35,1)}
+    .fade-in.visible{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="brand">
+        <div class="logo">MN</div>
+        <div>
+          <h1>Meenakshi M Nair</h1>
+          <div style="color:var(--muted);font-size:13px">Data-Driven Storyteller</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero card">
+      <div class="hero-left">
+        <div class="eyebrow">Hello, I'm Meenakshi</div>
+        <h2 class="headline">Data-Driven Storyteller.</h2>
+        <p class="tagline">Bridging journalistic integrity and media analytics to create high-impact, measurable digital content.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#portfolio">View Portfolio</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+
+        <div style="margin-top:18px" class="fade-in" id="hero-highlights">
+          <p style="margin:0;color:var(--muted)">Merit Scholar • The Week (content) • GlobusSoft (podcast & community)</p>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <img class="profile-pic" src="C:\Users\Meenakshi M Nair\Desktop\New folder\Screenshot 2025-10-02 102730.png">
+        <div class="contact-mini">
+          <p style="font-weight:700;margin:4px 0">Meenakshi M Nair</p>
+          <p class="muted">Content Creator • Podcast Producer • Digital Strategist</p>
+          <p style="margin-top:8px;font-size:13px"><strong>Email:</strong> <a href="mailto:Meenakshinair2121@gmail.com">Meenakshinair2121@gmail.com</a></p>
+          <p style="font-size:13px"><strong>Phone:</strong> +91 9663955889</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card">
+      <div class="about-top">
+        <div style="flex:1">
+          <h2>About Me</h2>
+          <p class="muted">Meenakshi M Nair is a versatile expert in Content Creation, Digital Media, and Strategic Communication. With experience in high-impact journalism, multimedia storytelling, and community-driven podcast production, Meenakshi combines analytical insight with narrative craft to produce measurable digital outcomes. Notable associations include The Week, GlobusSoft, and recognition as a Merit Scholar during undergraduate tenure where she also led workshops and student council initiatives.</p>
+
+          <h3 style="margin-top:14px">Skills</h3>
+          <div class="skills" id="skills-list">
+            <!-- Skills will be injected/animated by JS for visual bars -->
+            <div class="skill">
+              <div class="label"><span>Content Writing</span><span>95%</span></div>
+              <div class="bar"><div class="fill" style="width:0%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Podcast Production</span><span>90%</span></div>
+              <div class="bar"><div class="fill" style="width:0%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Digital Media Strategy & Analytics</span><span>88%</span></div>
+              <div class="bar"><div class="fill" style="width:0%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Graphic Design</span><span>82%</span></div>
+              <div class="bar"><div class="fill" style="width:0%"></div></div>
+            </div>
+            <div class="skill">
+              <div class="label"><span>Research & Editorial</span><span>90%</span></div>
+              <div class="bar"><div class="fill" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:360px">
+          <h3>Quick Facts</h3>
+          <ul style="margin-top:8px;color:var(--muted);padding-left:18px">
+            <li>Merit Scholar during UG</li>
+            <li>Worked with The Week (Content Writer intern)</li>
+            <li>GlobusSoft — Podcast & Community Manager</li>
+            <li>Leads workshops on digital storytelling</li>
+          </ul>
+
+          <h3 style="margin-top:14px">Services</h3>
+          <div class="services">
+            <div class="service">
+              <h4>Content Writing & Copywriting</h4>
+              <p>SEO-aware long- and short-form content, brand voice development and editorial strategy.</p>
+            </div>
+            <div class="service">
+              <h4>Podcast Production (End-to-End)</h4>
+              <p>Concept, scripting, recording workflows, editing, distribution and analytics.</p>
+            </div>
+            <div class="service">
+              <h4>Graphic Design</h4>
+              <p>Editorial layouts, social creatives and visual assets for campaigns.</p>
+            </div>
+            <div class="service">
+              <h4>Digital Media Strategy & Analytics</h4>
+              <p>Campaign planning, KPI definition, and data-driven optimisation.</p>
+            </div>
+            <div class="service">
+              <h4>Visual Storytelling & Multimedia</h4>
+              <p>Short films, motion assets and interactive narrative design.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="card">
+      <h2>Portfolio — Selected Work</h2>
+      <p class="muted">Featured projects across editorial, social impact campaigns, short film direction and community media.</p>
+
+      <div class="projects" style="margin-top:14px">
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\Screenshot 2025-09-29 031538.png" alt="Beat Magnet Magazine">
+          <h3>Beat Magnet Magazine</h3>
+          <p>Original design and editorial work for a student-run magazine — conceptualised beat coverage, feature design and longform pieces.</p>
+        </article>
+
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\Screenshot 2025-09-29 022057.png" alt="The Week articles">
+          <h3>The Week — Feature Articles</h3>
+          <p>Versatile digital content production for national magazine; fact-driven reporting and concise storytelling for a broad audience.</p>
+        </article>
+
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\Screenshot 2025-09-29 030632.png" alt="SDG 6 Campaign">
+          <h3>SDG 6 Campaign</h3>
+          <p>Campaign strategy and multimedia assets focused on water conservation and behavioural change — measured engagement and reach improvements.</p>
+        </article>
+
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\mediameet2.png" alt="Short film">
+          <h3>Short Film Direction</h3>
+          <p>Directed a short narrative film — oversaw scripting, direction, and post production; film festival submissions and community screenings.</p>
+        </article>
+
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\empnoim.jpeg" alt="GlobusSoft work">
+          <h3>GlobusSoft — Podcast & Community</h3>
+          <p>Managed podcast production, community engagement, and webinar events; built workflows and content calendars that scaled listenership.</p>
+        </article>
+
+        <article class="project">
+          <img src="C:\Users\Meenakshi M Nair\Desktop\New folder\Screenshot 2025-09-29 023751.png" alt="Misc creative work">
+          <h3>Selected Editorial & Social Creatives</h3>
+          <p>Assorted multimedia samples: infographics, social campaigns, and quick-turn editorial pieces with measurable KPIs.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="card">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="job">
+          <h4>GlobusSoft — Community, Podcast & Webinar Manager (Paid)</h4>
+          <p class="muted">Managed end-to-end podcast production, community moderation, and webinar logistics. Built engagement strategies and content workflows.</p>
+        </div>
+        <div class="job">
+          <h4>The Week — Content Writer (Internship)</h4>
+          <p class="muted">Produced feature articles, researched stories, and contributed to digital editions with a focus on clarity and accuracy.</p>
+        </div>
+        <div class="job">
+          <h4>Undergraduate Tenure — Merit Scholar & Student Leadership</h4>
+          <p class="muted">Merit Scholar, student council member and workshop lead — focused on academic excellence and campus media initiatives.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p class="muted">Have a project, an opportunity, or a question? Reach out.</p>
+
+      <div class="grid-2" style="margin-top:12px;align-items:start">
+        <div>
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <input class="full" type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="email" id="email" name="email" placeholder="Your email" required />
+            <input type="text" id="phone" name="phone" placeholder="Phone (optional)" />
+            <textarea class="full" id="message" name="message" placeholder="Tell me about your project or question" required></textarea>
+            <button type="submit" class="btn btn-primary full">Send Message</button>
+          </form>
+        </div>
+
+        <aside class="contact-details">
+          <div style="padding:12px;border-radius:10px;background:white">
+            <p style="margin:0;font-weight:700">Email</p>
+            <p class="muted">Meenakshinair2121@gmail.com</p>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:white">
+            <p style="margin:0;font-weight:700">Phone</p>
+            <p class="muted">+91 9663955889</p>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:white">
+            <p style="margin:0;font-weight:700">LinkedIn</p>
+            <p class="muted"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">View profile</a></p>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Meenakshi M Nair — All rights reserved</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Small utilities: set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Animate skill bars when in view
+    function inViewport(el){
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight - 80;
+    }
+    function animateSkills(){
+      document.querySelectorAll('.skill .fill').forEach((el)=>{
+        if(inViewport(el) && !el.dataset.animated){
+          // read the paired label percent
+          const pct = el.parentElement.previousElementSibling?.textContent?.match(/(\d+)%/)?.[1] || 80;
+          el.style.width = pct + '%';
+          el.dataset.animated = '1';
+        }
+      })
+    }
+    window.addEventListener('scroll', ()=>{ document.querySelectorAll('.fade-in').forEach(elem=>{ if(inViewport(elem)) elem.classList.add('visible'); }) ; animateSkills();});
+    window.addEventListener('load', ()=>{ document.querySelectorAll('.fade-in').forEach(elem=>{ if(inViewport(elem)) elem.classList.add('visible'); }); animateSkills();});
+
+    // Contact form handling - simple client-side behavior
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name||!email||!message){
+        alert('Please fill in the required fields.');
+        return false;
+      }
+
+      // Create a mailto fallback. For a production site, hook this to a server or form service.
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nPhone: '+phone+'\n\nMessage:\n'+message);
+      const mailto = `mailto:Meenakshinair2121@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+      return false;
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    })
+
+  </script>
+</body>
+</html>
